@@ -1,0 +1,86 @@
+{
+  "$defs": {
+    "type-feature": {
+      "properties": {
+        "type": { "const": "feature" }
+      }
+    },
+    "type-req": {
+      "properties": {
+        "type": { "const": "req" }
+      }
+    },
+    "type-spec": {
+      "properties": {
+        "type": { "const": "spec" }
+      }
+    },
+    "type-decision": {
+      "properties": {
+        "type": { "const": "decision" }
+      }
+    }
+  },
+  "schemas": [
+    {
+      "severity": "warning",
+      "message": "ID must be uppercase with numbers and underscores",
+      "validate": {
+        "local": {
+          "properties": {
+            "id": { "pattern": "^[A-Z0-9_]+$" }
+          }
+        }
+      }
+    },
+    {
+      "id": "feature",
+      "select": { "$ref": "#/$defs/type-feature" },
+      "validate": {
+        "local": {
+          "properties": {
+            "id": { "pattern": "^FEAT_\\d{3}$" },
+            "status": { "enum": ["draft", "planned", "in_progress", "done"] }
+          }
+        }
+      }
+    },
+    {
+      "id": "req",
+      "select": { "$ref": "#/$defs/type-req" },
+      "validate": {
+        "local": {
+          "properties": {
+            "id": { "pattern": "^REQ_\\d{3}$" },
+            "priority": { "enum": ["high", "medium", "low"] }
+          },
+          "required": ["priority"]
+        }
+      }
+    },
+    {
+      "id": "spec",
+      "select": { "$ref": "#/$defs/type-spec" },
+      "validate": {
+        "local": {
+          "properties": {
+            "id": { "pattern": "^SPEC_\\d{3}$" },
+            "status": { "enum": ["draft", "review", "approved"] }
+          }
+        }
+      }
+    },
+    {
+      "id": "decision",
+      "select": { "$ref": "#/$defs/type-decision" },
+      "validate": {
+        "local": {
+          "properties": {
+            "id": { "pattern": "^DEC_\\d{3}$" },
+            "status": { "enum": ["proposed", "accepted", "superseded"] }
+          }
+        }
+      }
+    }
+  ]
+}
