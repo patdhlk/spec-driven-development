@@ -1,0 +1,20 @@
+{% extends "layout.html" %}
+{% block title %}Visits — AgentClinic{% endblock %}
+{% block content %}
+<h2>Visit Log</h2>
+<table>
+    <thead><tr><th>Agent</th><th>Ailment</th><th>Treatment</th><th>Status</th><th>Follow-up</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for v in visits %}
+        <tr>
+            <td>{{ v.agent_name }}</td>
+            <td>{{ v.ailment_name }}</td>
+            <td>{{ v.treatment_name.as_deref().unwrap_or("-") }}</td>
+            <td>{{ v.status }}</td>
+            <td>{{ v.follow_up_state.as_deref().unwrap_or("-") }}</td>
+            <td>{{ v.created_at }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

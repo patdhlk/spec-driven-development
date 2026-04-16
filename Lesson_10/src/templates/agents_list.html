@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}Agents — AgentClinic{% endblock %}
+
+{% block content %}
+<h2>Registered Agents</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Model</th>
+            <th>Framework</th>
+            <th>Registered</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for agent in agents %}
+        <tr>
+            <td><a href="/agents/{{ agent.id }}">{{ agent.name }}</a></td>
+            <td>{{ agent.model }}</td>
+            <td>{{ agent.framework }}</td>
+            <td>{{ agent.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,9 @@
+repos:
+  - repo: local
+    hooks:
+      - id: sphinx-build
+        name: Sphinx Build
+        entry: bash -c 'cd docs && sphinx-build -W -q -b html . _build/html'
+        language: system
+        files: '^docs/.*\.(rst|toml|json|py)$'
+        pass_filenames: false

@@ -1,0 +1,37 @@
+name: Spec Validation
+
+on:
+  push:
+    paths: ['docs/**']
+  pull_request:
+    paths: ['docs/**']
+
+jobs:
+  validate-specs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install sphinx sphinx-needs
+
+      - name: Build Sphinx docs
+        run: cd docs && sphinx-build -W -b html . _build/html
+
+      - name: Export needs.json
+        run: |
+          if [ -f docs/_build/html/needs.json ]; then
+            echo "needs.json generated successfully"
+            python -c "import json; d=json.load(open('docs/_build/html/needs.json')); print(f'Total needs: {len(d.get(\"versions\", {}).get(\"1.0\", {}).get(\"needs\", {}))}')"
+          fi
+
+      - name: Upload docs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: spec-docs
+          path: docs/_build/html/
