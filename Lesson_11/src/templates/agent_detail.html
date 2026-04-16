@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}{{ agent_with_ailments.agent.name }} — AgentClinic{% endblock %}
+
+{% block content %}
+<h2>{{ agent_with_ailments.agent.name }}</h2>
+<article>
+    <p><strong>Model:</strong> {{ agent_with_ailments.agent.model }}</p>
+    <p><strong>Framework:</strong> {{ agent_with_ailments.agent.framework }}</p>
+    <p><strong>Registered:</strong> {{ agent_with_ailments.agent.created_at }}</p>
+</article>
+
+<h3>Diagnosed Ailments</h3>
+{% if agent_with_ailments.ailments.is_empty() %}
+<p>This agent has a clean bill of health!</p>
+{% else %}
+<table>
+    <thead>
+        <tr>
+            <th>Code</th>
+            <th>Name</th>
+            <th>Severity</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for ailment in agent_with_ailments.ailments %}
+        <tr>
+            <td>{{ ailment.code }}</td>
+            <td>{{ ailment.name }}</td>
+            <td>{{ ailment.severity }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endif %}
+
+<a href="/agents">&larr; Back to all agents</a>
+{% endblock %}

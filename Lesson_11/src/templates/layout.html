@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}AgentClinic{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+    <header class="container">
+        <nav>
+            <ul>
+                <li><strong><a href="/">AgentClinic</a></strong></li>
+            </ul>
+            <ul>
+                <li><a href="/agents">Agents</a></li>
+                <li><a href="/ailments">Ailments</a></li>
+                <li><a href="/treatments">Treatments</a></li>
+                <li><a href="/visits">Visits</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container">
+        <small>AgentClinic &copy; 2026 — Spec-Driven Development Course</small>
+    </footer>
+</body>
+</html>

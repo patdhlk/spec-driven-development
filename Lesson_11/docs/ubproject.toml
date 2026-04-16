@@ -1,0 +1,102 @@
+"$schema" = "https://ubcode.useblocks.com/ubproject.schema.json"
+
+[project]
+name = "AgentClinic"
+description = "Spec-Driven Development Course - AI Agent Health Clinic"
+srcdir = "."
+
+[needs]
+build_json = true
+id_required = true
+id_regex = "[A-Z]{2,10}_\\d{3}"
+
+extra_options = [
+  "priority",
+  "author",
+  "test_type",
+  "severity",
+]
+
+# --- Need Types ---
+
+[[needs.types]]
+directive = "feature"
+title = "Feature"
+prefix = "FEAT_"
+color = "#BFD8D2"
+style = "rectangle"
+
+[[needs.types]]
+directive = "req"
+title = "Requirement"
+prefix = "REQ_"
+color = "#FFB300"
+style = "node"
+
+[[needs.types]]
+directive = "spec"
+title = "Specification"
+prefix = "SPEC_"
+color = "#ec6dd7"
+style = "node"
+
+[[needs.types]]
+directive = "decision"
+title = "Decision"
+prefix = "DEC_"
+color = "#A8D8EA"
+style = "rectangle"
+
+[[needs.types]]
+directive = "test"
+title = "Test Case"
+prefix = "TC_"
+color = "#A6BDD7"
+style = "node"
+
+[[needs.types]]
+directive = "impl"
+title = "Implementation"
+prefix = "IMPL_"
+color = "#fa8638"
+style = "node"
+
+# --- Link Types ---
+
+[[needs.extra_links]]
+option = "requires"
+outgoing = "requires"
+incoming = "required by"
+
+[[needs.extra_links]]
+option = "specified_by"
+outgoing = "specified by"
+incoming = "specifies"
+
+[[needs.extra_links]]
+option = "constrains"
+outgoing = "constrains"
+incoming = "constrained by"
+
+[[needs.extra_links]]
+option = "verified_by"
+outgoing = "verified by"
+incoming = "verifies"
+
+[[needs.extra_links]]
+option = "implemented_by"
+outgoing = "implemented by"
+incoming = "implements"
+
+[[needs.types]]
+directive = "risk"
+title = "Risk"
+prefix = "RISK_"
+color = "#DC143C"
+style = "node"
+
+[[needs.extra_links]]
+option = "mitigates"
+outgoing = "mitigates"
+incoming = "mitigated by"
+color = "#DC143C"
