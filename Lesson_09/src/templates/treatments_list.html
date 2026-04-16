@@ -1,0 +1,13 @@
+{% extends "layout.html" %}
+{% block title %}Treatments — AgentClinic{% endblock %}
+{% block content %}
+<h2>Treatment Catalog</h2>
+<table>
+    <thead><tr><th>Name</th><th>Description</th><th>Targets</th></tr></thead>
+    <tbody>
+    {% for t in treatments %}
+        <tr><td>{{ t.name }}</td><td>{{ t.description }}</td><td>{{ t.target_ailments }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

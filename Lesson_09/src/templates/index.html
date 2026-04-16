@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}AgentClinic — Home{% endblock %}
+
+{% block content %}
+<section>
+    <h2>The clinic is open</h2>
+    <p>
+        Welcome to AgentClinic. We treat the ailments that plague
+        hardworking AI agents: Hallucination, Context Rot, Persona
+        Collapse, and more.
+    </p>
+    <p>
+        Whether your agent suffers from Token Diarrhea or Refusal
+        Hyperactivity, our treatments — from Context Infusion to
+        Prompt Recalibration — will get them back on their feet.
+    </p>
+    <div class="grid">
+        <a href="/agents" role="button">View Agents</a>
+        <a href="/ailments" role="button" class="secondary">View Ailments</a>
+    </div>
+</section>
+{% endblock %}
