@@ -10,16 +10,9 @@
 ## Setup
 
 ```bash
-# Create a virtual environment
-python -m venv .venv
-source .venv/bin/activate  # or .venv\Scripts\activate on Windows
-
-# Install dependencies
-pip install sphinx sphinx-needs
-
 # Build the docs
 cd docs
-sphinx-build -b html . _build/html
+uv run --with sphinx --with "sphinx-needs[plotting]" sphinx-build -b html . _build/html
 
 # Open in browser
 open _build/html/index.html  # or xdg-open on Linux

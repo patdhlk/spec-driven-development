@@ -15,7 +15,7 @@
 
 ## Try It
 
-1. Install pre-commit: `pip install pre-commit && pre-commit install`
+1. Install pre-commit: `uv tool install pre-commit && pre-commit install`
 2. Make a change to an RST file and commit — watch the hook validate
 3. Use the feature-spec skill: tell your agent to use the `feature-spec` skill
 4. Push to GitHub and watch the CI pipeline run

@@ -20,7 +20,7 @@ from the existing codebase, then continue with the normal SDD workflow.
 
 ```bash
 cargo build  # The app works — code is complete
-cd docs && sphinx-build -b html . _build/html  # Docs build but are empty
+cd docs && uv run --with sphinx --with "sphinx-needs[plotting]" sphinx-build -b html . _build/html  # Docs build but are empty
 ```
 
 ## Steps

@@ -19,9 +19,7 @@ cargo run
 
 # Build the specs (in a separate terminal)
 cd docs
-python -m venv .venv && source .venv/bin/activate
-pip install sphinx sphinx-needs
-sphinx-build -b html . _build/html
+uv run --with sphinx --with "sphinx-needs[plotting]" sphinx-build -b html . _build/html
 ```
 
 ## Project Structure
