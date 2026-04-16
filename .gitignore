@@ -1,0 +1,33 @@
+# Rust
+target/
+**/*.rs.bk
+*.pdb
+
+# Sphinx
+_build/
+docs/_build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Needs build artifacts
+needs.json
