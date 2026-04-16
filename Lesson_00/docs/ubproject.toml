@@ -10,10 +10,13 @@ build_json = true
 id_required = true
 id_regex = "[A-Z]{2,10}_\\d{3}"
 
-extra_options = [
-  "priority",
-  "author",
-]
+[needs.fields.priority]
+description = "Priority level"
+nullable = true
+
+[needs.fields.author]
+description = "Responsible author"
+nullable = true
 
 [[needs.types]]
 directive = "req"
@@ -29,7 +32,6 @@ prefix = "SPEC_"
 color = "#ec6dd7"
 style = "node"
 
-[[needs.extra_links]]
-option = "specified_by"
+[needs.links.specified_by]
 outgoing = "specified by"
 incoming = "specifies"

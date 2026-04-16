@@ -4,11 +4,14 @@ Coverage Report
 Requirement coverage by status.
 
 .. needpie:: Requirements by Status
-   :types: req
-   :labels: open, closed
-   :filter: status
+   :labels: Open, Closed
+
+   type == 'req' and status == 'open'
+   type == 'req' and status == 'closed'
 
 .. needpie:: Test Cases by Status
-   :types: test
-   :labels: draft, pass, fail
-   :filter: status
+   :labels: Draft, Pass, Fail
+
+   type == 'test' and status == 'draft'
+   type == 'test' and status == 'pass'
+   type == 'test' and status == 'fail'

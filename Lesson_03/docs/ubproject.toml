@@ -10,11 +10,17 @@ build_json = true
 id_required = true
 id_regex = "[A-Z]{2,10}_\\d{3}"
 
-extra_options = [
-  "priority",
-  "author",
-  "test_type",
-]
+[needs.fields.priority]
+description = "Priority level"
+nullable = true
+
+[needs.fields.author]
+description = "Responsible author"
+nullable = true
+
+[needs.fields.test_type]
+description = "Type of test (automated, manual, smoke)"
+nullable = true
 
 # --- Need Types ---
 
@@ -55,22 +61,18 @@ style = "node"
 
 # --- Link Types ---
 
-[[needs.extra_links]]
-option = "requires"
+[needs.links.requires]
 outgoing = "requires"
 incoming = "required by"
 
-[[needs.extra_links]]
-option = "specified_by"
+[needs.links.specified_by]
 outgoing = "specified by"
 incoming = "specifies"
 
-[[needs.extra_links]]
-option = "constrains"
+[needs.links.constrains]
 outgoing = "constrains"
 incoming = "constrained by"
 
-[[needs.extra_links]]
-option = "verified_by"
+[needs.links.verified_by]
 outgoing = "verified by"
 incoming = "verifies"

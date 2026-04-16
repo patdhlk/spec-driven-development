@@ -10,12 +10,21 @@ build_json = true
 id_required = true
 id_regex = "[A-Z]{2,10}_\\d{3}"
 
-extra_options = [
-  "priority",
-  "author",
-  "test_type",
-  "severity",
-]
+[needs.fields.priority]
+description = "Priority level"
+nullable = true
+
+[needs.fields.author]
+description = "Responsible author"
+nullable = true
+
+[needs.fields.test_type]
+description = "Type of test (automated, manual, smoke)"
+nullable = true
+
+[needs.fields.severity]
+description = "Severity classification"
+nullable = true
 
 # --- Need Types ---
 
@@ -61,33 +70,6 @@ prefix = "IMPL_"
 color = "#fa8638"
 style = "node"
 
-# --- Link Types ---
-
-[[needs.extra_links]]
-option = "requires"
-outgoing = "requires"
-incoming = "required by"
-
-[[needs.extra_links]]
-option = "specified_by"
-outgoing = "specified by"
-incoming = "specifies"
-
-[[needs.extra_links]]
-option = "constrains"
-outgoing = "constrains"
-incoming = "constrained by"
-
-[[needs.extra_links]]
-option = "verified_by"
-outgoing = "verified by"
-incoming = "verifies"
-
-[[needs.extra_links]]
-option = "implemented_by"
-outgoing = "implemented by"
-incoming = "implements"
-
 [[needs.types]]
 directive = "risk"
 title = "Risk"
@@ -95,8 +77,29 @@ prefix = "RISK_"
 color = "#DC143C"
 style = "node"
 
-[[needs.extra_links]]
-option = "mitigates"
+# --- Link Types ---
+
+[needs.links.requires]
+outgoing = "requires"
+incoming = "required by"
+
+[needs.links.specified_by]
+outgoing = "specified by"
+incoming = "specifies"
+
+[needs.links.constrains]
+outgoing = "constrains"
+incoming = "constrained by"
+
+[needs.links.verified_by]
+outgoing = "verified by"
+incoming = "verifies"
+
+[needs.links.implemented_by]
+outgoing = "implemented by"
+incoming = "implements"
+
+[needs.links.mitigates]
 outgoing = "mitigates"
 incoming = "mitigated by"
 color = "#DC143C"

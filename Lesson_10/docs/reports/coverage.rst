@@ -7,10 +7,17 @@ Requirement Coverage
 --------------------
 
 .. needpie:: Requirements by Status
-   :types: req
+   :labels: Open, Closed
+
+   type == 'req' and status == 'open'
+   type == 'req' and status == 'closed'
 
 .. needpie:: Test Cases by Status
-   :types: test
+   :labels: Draft, Pass, Fail
+
+   type == 'test' and status == 'draft'
+   type == 'test' and status == 'pass'
+   type == 'test' and status == 'fail'
 
 Full Project Flow
 -----------------
