@@ -69,24 +69,18 @@ cp -r Lesson_02/ my-agentclinic/
 cd my-agentclinic
 
 # Build the specs
-pip install sphinx "sphinx-needs[plotting]"
-cd docs && sphinx-build -b html . _build/html && cd ..
+cd docs
+uv run --with sphinx --with "sphinx-needs[plotting]" sphinx-build -b html . _build/html
+cd ..
 
 # Build the app (Lesson 01+)
 cargo build
 cargo run
 ```
 
-Or with [uv](https://docs.astral.sh/uv/):
-
-```bash
-cd docs
-uv run --with sphinx --with "sphinx-needs[plotting]" sphinx-build -b html . _build/html
-```
-
 ## Prerequisites
 
-- **Python 3.10+** — for Sphinx and sphinx-needs
+- **[uv](https://docs.astral.sh/uv/)** — Python package runner (handles Sphinx and sphinx-needs automatically)
 - **Rust** (via [rustup](https://rustup.rs/)) — for the application code
 - **A coding agent** — Claude Code, Codex CLI, Gemini CLI, or similar
 - **An IDE** — VS Code with [ubcode](https://marketplace.visualstudio.com/items?itemName=useblocks.ubcode) extension recommended
